@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Admin Panel - Gamzo</title>
+    <link rel="icon" type="image/x-icon" href="G-removebg-preview.png">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-gam">Gam</span><span class="logo-zo">zo</span>
+        </div>
+    </header>
+
+    <main>
+        <section id="adminLoginSection">
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <input type="text" id="adminUsername" placeholder="Username" required><br>
+                <input type="password" id="adminPassword" placeholder="Password" required><br>
+                <button type="submit">Login</button>
+            </form>
+        </section>
+
+        <section id="adminPanelSection" style="display: none;">
+            <h2>Welcome, Admin!</h2>
+            <div>
+                <h3>User Management</h3>
+                <button id="viewUsersBtn">View All Users</button>
+                <div id="userList" style="display: none;">
+                    <!-- User List Will Be Displayed Here -->
+                </div>
+            </div>
+
+            <div>
+                <h3>Game Statistics</h3>
+                <div id="gameStats">
+                    <p>Total Games Played: <span id="totalGamesPlayed">0</span></p>
+                    <p>Most Popular Game: <span id="mostPopularGame">None</span></p>
+                    <p>Total Balance: <span id="totalBalance">0</span> coins</p>
+                </div>
+            </div>
+
+            <div>
+                <h3>Update Game Information</h3>
+                <form id="updateGameForm">
+                    <input type="text" id="gameId" placeholder="Game ID" required><br>
+                    <input type="text" id="newGameTitle" placeholder="New Game Title" required><br>
+                    <button type="submit">Update Game</button>
+                </form>
+            </div>
+
+            <button id="logoutBtn">Logout</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Gamzo. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Admin login logic
+        document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const username = document.getElementById("adminUsername").value;
+            const password = document.getElementById("adminPassword").value;
+
+            if (username === "admin" && password === "admin123") {
+                document.getElementById("adminLoginSection").style.display = "none";
+                document.getElementById("adminPanelSection").style.display = "block";
+                loadAdminData();
+            } else {
+                alert("Invalid Admin credentials.");
+            }
+        });
+
+        // Logout logic
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+            document.getElementById("adminPanelSection").style.display = "none";
+            document.getElementById("adminLoginSection").style.display = "block";
+        });
+
+        // Function to load Admin Data
+        function loadAdminData() {
+            // Example data
+            const gameStats = {
+                totalGamesPlayed: 1200,
+                mostPopularGame: "Slot Machine",
+                totalBalance: 50000,
+            };
+
+            // Populate Game Statistics
+            document.getElementById("totalGamesPlayed").textContent = gameStats.totalGamesPlayed;
+            document.getElementById("mostPopularGame").textContent = gameStats.mostPopularGame;
+            document.getElementById("totalBalance").textContent = gameStats.totalBalance;
+
+            // View Users Button
+            document.getElementById("viewUsersBtn").addEventListener("click", function () {
+                const userList = [
+                    { username: "user1", balance: 150 },
+                    { username: "user2", balance: 200 },
+                    { username: "user3", balance: 50 },
+                ];
+                
+                let userHTML = "<ul>";
+                userList.forEach(user => {
+                    userHTML += `<li>${user.username} - ${user.balance} coins</li>`;
+                });
+                userHTML += "</ul>";
+                document.getElementById("userList").innerHTML = userHTML;
+                document.getElementById("userList").style.display = "block";
+            });
+
+            // Update Game Info
+            document.getElementById("updateGameForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const gameId = document.getElementById("gameId").value;
+                const newGameTitle = document.getElementById("newGameTitle").value;
+                alert(`Game ID: ${gameId} updated with new title: ${newGameTitle}`);
+                // Here, you would typically send a request to the server to update the game data.
+            });
+        }
+    </script>
+</body>
+</html>

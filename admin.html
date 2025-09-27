@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Admin Panel - Gamzo</title>
+    <link rel="icon" type="image/x-icon" href="G-removebg-preview.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-gam">Gam</span><span class="logo-zo">zo</span>
+        </div>
+        <div class="auth-buttons">
+            <button class="authh-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <section class="admin-dashboard">
+        <h1>Welcome, ADMIN!</h1>
+
+        <!-- User Management Section -->
+        <!-- User Management Section -->
+<section class="user-management">
+    <h2>User Management</h2>
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>ID</th> 
+                <th>Balance</th> 
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- User data will be populated here -->
+        </tbody>
+    </table>
+</section>
+
+        <!-- Most Played Game Section -->
+<section class="most-played-game">
+    <h2>Game Overview</h2>
+    <div class="statistics-container">
+        <!-- Most Played Game Card -->
+        <div class="statistics-card most-played-card">
+            <h3>Most Played Game</h3>
+            <p><strong>Slot Machine</strong></p>
+        </div>
+        
+        <!-- Total Players Card -->
+        <div class="statistics-card total-players-card">
+            <h3>Total Players</h3>
+            <p><strong>3</strong></p>
+        </div>
+        
+        <!-- Total Wins Card -->
+        <div class="statistics-card total-wins-card">
+            <h3>Total Wins</h3>
+            <p><strong>0</strong></p>
+        </div>
+        
+        <!-- Total Losses Card -->
+        <div class="statistics-card total-losses-card">
+            <h3>Total Losses</h3>
+            <p><strong>0</strong></p>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Game Statistics Section -->
+        <section class="game-statistics">
+            <h2>Game Statistics</h2>
+            <div class="statistics-card">
+                <h3>Slot Machine</h3>
+                <p>Total Players: <strong>3</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+            <div class="statistics-card">
+                <h3>Horse Racing</h3>
+                <p>Total Players: <strong>0</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+             <div class="statistics-card">
+                <h3>Rock Paper Scissors</h3>
+                <p>Total Players: <strong>0</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+             <div class="statistics-card">
+                <h3>Coin Toss</h3>
+                <p>Total Players: <strong>0</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+             <div class="statistics-card">
+                <h3>Dice Game</h3>
+                <p>Total Players: <strong>0</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+             <div class="statistics-card">
+                <h3>Thimbles</h3>
+                <p>Total Players: <strong>0</strong></p>
+                <p>Total Wins: <strong>0</strong></p>
+                <p>Total Revenue: <strong>$0</strong></p>
+            </div>
+            <!-- Add more game statistics here -->
+        </section>
+
+        <!-- Update Game Information Section -->
+        <section class="update-game-info">
+            <h2>Update Game Information</h2>
+            <form id="updateGameForm">
+                <label for="gameTitle">Game Title</label>
+                <input type="text" id="gameTitle" placeholder="Enter game title" required>
+
+                <label for="gameDesc">Game Description</label>
+                <textarea id="gameDesc" placeholder="Enter game description" required></textarea>
+
+                <label for="gameStatus">Game Status</label>
+                <select id="gameStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <button type="submit">Update Game</button>
+            </form>
+        </section>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Gamzo. All rights reserved.</p>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
